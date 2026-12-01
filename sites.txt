@@ -1,6 +1,6 @@
 SUPPORT MATERIAL - SITES SCANNED
 "Projects you won't see on Tom's Hardware."
-Last updated: 2026-11-07 (Issue #0)
+Last updated: 2026-12-01 (Issue #1)
 
 How to use this file:
 - Add it to the "Claude paying for itself" Project files so every run can see it.
@@ -9,28 +9,30 @@ How to use this file:
   dead ones get demoted with a note.
 
 ==================================================================
-1. ACTIVE - scanned for Issue #0
+1. ACTIVE - scanned for Issue #1
 ==================================================================
 Site                                  | Last scanned | Yield | Notes
 --------------------------------------|--------------|-------|-------------------------------
-hackaday.io (projects, not the blog)  | 2026-11-07   | HIGH  | Deep cut came from here. Low-view projects with long logs = gold.
-github.com/topics/prusa               | 2026-11-07   | HIGH  | Sort by "recently updated"; 30-100 star repos are the sweet spot.
-GitHub repo search (ESP32 + printer)  | 2026-11-07   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer".
-printables.com                        | 2026-11-07   | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out.
-makerworld.com                        | 2026-11-07   | LOW   | Mostly remixes. Use for coverage checks more than discovery.
-openbuilds.com (build logs)           | 2026-11-07   | LOW   | Older builds dominate; check "recent" only.
-General web search                    | 2026-11-07   | LOW   | Search engines surface the big outlets, not the long tail. Go direct.
+hackaday.io (projects, not the blog)  | 2026-11-07   | HIGH  | Deep cut came from here (#0). Low-view projects with long logs = gold. #1: host BLOCKED by the cloud session's network allowlist; search-snippet fallback found nothing in window. Rating kept until a real scan.
+github.com/topics/prusa               | 2026-12-01   | HIGH  | Sort by "recently updated"; 30-100 star repos are the sweet spot. #1: Prusa-Fysetc-Cheetah, AccessSlice. 0-star repos worth a look too (ArcLayer).
+GitHub repo search (ESP32 + printer)  | 2026-12-01   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer". #1: Filament Storekeeper. Add "esp32 filament" query; "esp32 printer" is mostly receipt/thermal printers.
+printables.com                        | 2026-11-07   | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out. #1: BLOCKED (network allowlist); search can't sort by newest. Not scanned.
+makerworld.com                        | 2026-11-07   | LOW   | Mostly remixes. Use for coverage checks more than discovery. #1: BLOCKED (network allowlist). Not scanned.
+openbuilds.com (build logs)           | 2026-11-07   | LOW   | Older builds dominate; check "recent" only. #1: BLOCKED; snippets suggest nothing newer than Jul 2026. Demotion candidate.
+General web search                    | 2026-12-01   | LOW   | Search engines surface the big outlets, not the long tail. Go direct. #1: only Studprint (covered) and a bot-rebuilt fork. Still useful for coverage checks.
 
 ==================================================================
 2. TO TRY - adventurous / niche (rotate 2-3 per issue)
 ==================================================================
 Code forges beyond GitHub
-- codeberg.org (search: 3d printer, klipper, reprap)
+- codeberg.org (search: 3d printer, klipper, reprap) - TRIED 2026-12-01: BLOCKED by network
+  allowlist (fetch and API). Leads from search only: SpoolTagger, BMCU-Flasher (undated). Retry.
 - gitlab.com (topics: 3d-printing, reprap)
 - repos.ecosyste.ms GitHub topic "3d-printing" (sortable by recent push)
 
 Firmware / tooling communities
-- klipper.discourse.group (Projects & Mods category)
+- klipper.discourse.group (Projects & Mods category) - TRIED 2026-12-01: BLOCKED. Search snippets
+  hint at fresh mods (batch-slicing watch folder, open closed-loop driver thread). Retry first.
 - plugins.octoprint.org (newest plugins)
 - github.com/topics/klipper, /voron, /toolchanger, /non-planar, /reprap
 - VoronUsers mods repo (community printer mods)
@@ -38,7 +40,8 @@ Firmware / tooling communities
 - forum.prusa3d.com (user mods for MK3S - From the Bench candidates)
 
 Open hardware directories & journals
-- certification.oshwa.org (newly certified open hardware)
+- certification.oshwa.org (newly certified open hardware) - TRIED 2026-12-01: BLOCKED. Search shows
+  mostly vendor certifications (LulzBot, Creality, Prusa); likely LOW. Glance monthly at most.
 - HardwareX journal (open-access open-hardware papers)
 - Journal of Open Hardware
 - appropedia.org (RepRap / distributed manufacturing pages)
@@ -89,3 +92,20 @@ Rule of thumb: 2+ hits on these = skip. 1 small/regional hit = editor's call.
             MINI404, Gantrybar. Rejected as already covered: Prusawire (All3DP 2025,
             kept as a bench candidate), core-R-Theta printer (Hackster), Chamber Master (3printr),
             OpenCAL (Hackaday).
+2026-12-01  Issue #1. Discovery: scripts/discover_github.py (1,139 candidates, pushed since 11-17,
+            <150 stars) plus GitHub searches for topic:prusa and ESP32 + printer/filament/enclosure.
+            NOTE: the cloud session's network allowlist blocked hackaday.io, printables.com,
+            makerworld.com, openbuilds.com, codeberg.org, klipper.discourse.group and
+            certification.oshwa.org. Those were NOT truly scanned; ratings left unchanged.
+            Coverage checks were run via web search only.
+            Picks: Impasto (deep cut), AccessSlice, Ender 3 Hotend Digital Twin,
+            Prusa-Fysetc-Cheetah, ELEGOO H1 HT Custom Firmware, Filament Storekeeper, ArcLayer,
+            openscad-to-step, Encrust. No coverage hits found for any of them.
+            Rejected: Studprint (covered: Hackaday front page 11-11, Tom's Hardware, Adafruit);
+            pkejval/flashforge_ad5m_klipper_mod (fork; in-window activity is bot rebuilds only);
+            chamber-heater-controller (design phase, no firmware yet); vibbox-wireless-probe
+            (untested, not printing-related); mmu-ninja-turtle (README says UNTESTED);
+            esp32-ace-pro-dryer (WIP; created 11-07, revisit); bedsplit-lite (Lite tier of a paid
+            add-on); klipper-connect (Prusa's own Connect Local already ships a Klipper driver;
+            novelty unclear, revisit); Rep5x (created 2025; coverage not checked, revisit if updated).
+            Bench candidate for Ethan (not written into the issue): Prusa-Fysetc-Cheetah on the MK3S.
