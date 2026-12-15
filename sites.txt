@@ -1,6 +1,6 @@
 SUPPORT MATERIAL - SITES SCANNED
 "Projects you won't see on Tom's Hardware."
-Last updated: 2026-11-07 (Issue #0)
+Last updated: 2026-12-15 (Issue #1)
 
 How to use this file:
 - Add it to the "Claude paying for itself" Project files so every run can see it.
@@ -9,30 +9,44 @@ How to use this file:
   dead ones get demoted with a note.
 
 ==================================================================
-1. ACTIVE - scanned for Issue #0
+1. ACTIVE - scanned for Issue #1
 ==================================================================
 Site                                  | Last scanned | Yield | Notes
 --------------------------------------|--------------|-------|-------------------------------
-hackaday.io (projects, not the blog)  | 2026-11-07   | HIGH  | Deep cut came from here. Low-view projects with long logs = gold.
-github.com/topics/prusa               | 2026-11-07   | HIGH  | Sort by "recently updated"; 30-100 star repos are the sweet spot.
-GitHub repo search (ESP32 + printer)  | 2026-11-07   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer".
-printables.com                        | 2026-11-07   | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out.
-makerworld.com                        | 2026-11-07   | LOW   | Mostly remixes. Use for coverage checks more than discovery.
-openbuilds.com (build logs)           | 2026-11-07   | LOW   | Older builds dominate; check "recent" only.
-General web search                    | 2026-11-07   | LOW   | Search engines surface the big outlets, not the long tail. Go direct.
+hackaday.io (projects, not the blog)  | 2026-12-15*  | HIGH  | Deep cut (#0) came from here. Low-view projects with long logs = gold.
+                                      |              |       | #1: host blocked by the run's network policy; search-only pass found nothing in window.
+github.com/topics/prusa               | 2026-12-15   | HIGH  | Sort by "recently updated"; 30-100 star repos are the sweet spot.
+                                      |              |       | #1: OctoPrint-PrusaResetMode. Lots of 0-star AI-assisted dashboards now; skim past them.
+GitHub repo search (ESP32 + printer)  | 2026-12-15   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer".
+                                      |              |       | #1: via discover_github.py (1,193 candidates). Deep cut + 7 of 8 picks came from here.
+printables.com                        | 2026-12-15*  | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out.
+                                      |              |       | #1: host blocked; search-only pass found nothing in window.
+makerworld.com                        | 2026-12-15*  | LOW   | Mostly remixes. Use for coverage checks more than discovery.
+                                      |              |       | #1: host blocked; appeared only incidentally in searches.
+openbuilds.com (build logs)           | 2026-12-15*  | LOW   | Older builds dominate; check "recent" only.
+                                      |              |       | #1: host blocked; search showed latest 3D printer builds from Jul 2026 (out of window).
+General web search                    | 2026-12-15   | LOW   | Search engines surface the big outlets, not the long tail. Go direct.
+                                      |              |       | #1: useful for coverage checks only; returned nothing for any pick by name.
+
+* = site could not be opened directly in the Issue #1 run (network policy blocked the
+    host); scanned only through web search. Ask the editor to allow these hosts, or scan
+    them by hand, before relying on the yield rating.
 
 ==================================================================
 2. TO TRY - adventurous / niche (rotate 2-3 per issue)
 ==================================================================
 Code forges beyond GitHub
-- codeberg.org (search: 3d printer, klipper, reprap)
-- gitlab.com (topics: 3d-printing, reprap)
-- repos.ecosyste.ms GitHub topic "3d-printing" (sortable by recent push)
+- codeberg.org (search: 3d printer, klipper, reprap)  [tried #1: host blocked, retry]
+- gitlab.com (topics: 3d-printing, reprap)  [tried #1: LOW - reachable, but all 0-3 star
+  repos, mostly single-account bundles; nothing pick-worthy. Retry once more before demoting]
+- repos.ecosyste.ms GitHub topic "3d-printing" (sortable by recent push)  [tried #1: host blocked]
 
 Firmware / tooling communities
-- klipper.discourse.group (Projects & Mods category)
+- klipper.discourse.group (Projects & Mods category)  [tried #1: host blocked, retry]
 - plugins.octoprint.org (newest plugins)
-- github.com/topics/klipper, /voron, /toolchanger, /non-planar, /reprap
+- github.com/topics/klipper, /voron, /toolchanger, /non-planar, /reprap  [tried /voron #1: MED -
+  mostly personal configs; klipper-phase-correction (169 stars) was over the star cap.
+  The discovery script already covers these topics, so this adds little]
 - VoronUsers mods repo (community printer mods)
 - forum.duet3d.com (user projects; unusual kinematics live here)
 - forum.prusa3d.com (user mods for MK3S - From the Bench candidates)
@@ -89,3 +103,29 @@ Rule of thumb: 2+ hits on these = skip. 1 small/regional hit = editor's call.
             MINI404, Gantrybar. Rejected as already covered: Prusawire (All3DP 2025,
             kept as a bench candidate), core-R-Theta printer (Hackster), Chamber Master (3printr),
             OpenCAL (Hackaday).
+
+2026-12-15  Issue #1. Window: 2026-12-01 to 2026-12-15.
+            Picks: geoshell (deep cut; GitHub search), sliceup, Open Deck, Doso,
+            ELEGOO H1 HT custom firmware, coreone-firmware (quick finds; GitHub search),
+            Impasto, easyeda-3d-stencil (tooling; GitHub search),
+            OctoPrint-PrusaResetMode (tooling; github.com/topics/prusa).
+            Coverage check: every pick searched by name/description against section 3;
+            no hits. Hackaday 2026-07-23 "Saving Some Coin With 3D Printed Stencils"
+            predates easyeda-3d-stencil (repo created 2026-11-15), so not the same project.
+            Hackster "Daily Grind" coffee story is a different (self-restocking scale) project.
+            Rejected:
+            - ScanNTune (jaak0b): possible coverage - Hackster news "Auto Skew Calibration for
+              3D Printers" could be about it; couldn't open hackster.io to confirm. Editor to check;
+              strong From the Bench candidate if clear.
+            - PancakeSlicer: covered (Tom's Hardware, Hackaday). Mentioned only as Impasto's source.
+            - rangebook-blipr: radar chronograph for a shooting range book - weapon-related. Never.
+            - print-and-pedal-garage, velo-print-rigs: SEO listicle repos, not maker projects.
+            - Ancientsioutfit/klipper-3d-printer-firmware: unexplained repackaging of Klipper;
+              not original work, possibly malicious. Do not link.
+            - OctoPrint-Obico, ORNLSlicer, fluidd, Monolith3D kits: established/company/lab
+              projects, not under the radar.
+            - LayerPeek: good, but only tested on Core One and no MK3 support; held for a later issue.
+            - AI-CAD wave (form-studio, Atta, AgentSCAD, 3dcraft, etc.): off-theme, skipped.
+            Run notes: hackaday.io, printables.com, makerworld.com, openbuilds.com, codeberg.org,
+            klipper.discourse.group, repos.ecosyste.ms and all section 3 outlets were blocked by
+            the run's network policy. Their scans and the coverage checks used web search only.
