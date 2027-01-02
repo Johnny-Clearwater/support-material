@@ -1,6 +1,6 @@
 SUPPORT MATERIAL - SITES SCANNED
 "Projects you won't see on Tom's Hardware."
-Last updated: 2026-11-07 (Issue #0)
+Last updated: 2027-01-01 (Issue #1)
 
 How to use this file:
 - Add it to the "Claude paying for itself" Project files so every run can see it.
@@ -9,32 +9,43 @@ How to use this file:
   dead ones get demoted with a note.
 
 ==================================================================
-1. ACTIVE - scanned for Issue #0
+1. ACTIVE - scanned for Issue #1
 ==================================================================
 Site                                  | Last scanned | Yield | Notes
 --------------------------------------|--------------|-------|-------------------------------
-hackaday.io (projects, not the blog)  | 2026-11-07   | HIGH  | Deep cut came from here. Low-view projects with long logs = gold.
-github.com/topics/prusa               | 2026-11-07   | HIGH  | Sort by "recently updated"; 30-100 star repos are the sweet spot.
-GitHub repo search (ESP32 + printer)  | 2026-11-07   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer".
-printables.com                        | 2026-11-07   | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out.
-makerworld.com                        | 2026-11-07   | LOW   | Mostly remixes. Use for coverage checks more than discovery.
-openbuilds.com (build logs)           | 2026-11-07   | LOW   | Older builds dominate; check "recent" only.
-General web search                    | 2026-11-07   | LOW   | Search engines surface the big outlets, not the long tail. Go direct.
+hackaday.io (projects, not the blog)  | 2027-01-01*  | HIGH  | Deep cut came from here. Low-view projects with long logs = gold.
+                                      |              |       | #1: host blocked; web search found nothing in window. Rating kept from #0.
+github.com/topics/prusa               | 2027-01-01   | MED   | Sort by "recently updated"; 30-100 star repos are the sweet spot.
+                                      |              |       | #1: 23 repos in window, no picks. Mostly dashboards and filament managers. HIGH -> MED.
+GitHub repo search (ESP32 + printer)  | 2027-01-01   | HIGH  | Dryer/enclosure controllers everywhere. Search by hardware, not by "3D printer".
+                                      |              |       | #1: all 9 picks. 3d-printing topic passes the API's 1,000-result cap; split by star count.
+printables.com                        | 2027-01-01*  | MED   | Lots of near-duplicates (e.g. 100 Samla dry boxes). Hunt for the odd one out.
+                                      |              |       | #1: host blocked; web search found nothing pick-worthy. Rating kept from #0.
+makerworld.com                        | 2027-01-01*  | LOW   | Mostly remixes. Use for coverage checks more than discovery.
+                                      |              |       | #1: host blocked; web search found nothing pick-worthy.
+openbuilds.com (build logs)           | 2027-01-01*  | LOW   | Older builds dominate; check "recent" only.
+                                      |              |       | #1: host blocked; web search showed nothing newer than Jul 2026.
+General web search                    | 2027-01-01   | LOW   | Search engines surface the big outlets, not the long tail. Go direct.
+                                      |              |       | #1: coverage checks only. Found none of the picks by name.
+
+* = the run's network policy blocked this host, so it was only checked through web search.
 
 ==================================================================
 2. TO TRY - adventurous / niche (rotate 2-3 per issue)
 ==================================================================
 Code forges beyond GitHub
-- codeberg.org (search: 3d printer, klipper, reprap)
-- gitlab.com (topics: 3d-printing, reprap)
+- codeberg.org (search: 3d printer, klipper, reprap)  [#1: host blocked, not scanned]
+- gitlab.com (topics: 3d-printing, reprap)  [tried #1: LOW - 4 projects active in window,
+  0-3 stars, no picks]
 - repos.ecosyste.ms GitHub topic "3d-printing" (sortable by recent push)
 
 Firmware / tooling communities
-- klipper.discourse.group (Projects & Mods category)
+- klipper.discourse.group (Projects & Mods category)  [#1: host blocked, not scanned]
 - plugins.octoprint.org (newest plugins)
-- github.com/topics/klipper, /voron, /toolchanger, /non-planar, /reprap
+- github.com/topics/klipper, /voron, /toolchanger, /non-planar, /reprap  [tried #1: MED -
+  the discovery script already covers these. Mostly personal configs; a few to watch, see LOG]
 - VoronUsers mods repo (community printer mods)
-- forum.duet3d.com (user projects; unusual kinematics live here)
+- forum.duet3d.com (user projects; unusual kinematics live here)  [#1: host blocked, not scanned]
 - forum.prusa3d.com (user mods for MK3S - From the Bench candidates)
 
 Open hardware directories & journals
@@ -89,3 +100,27 @@ Rule of thumb: 2+ hits on these = skip. 1 small/regional hit = editor's call.
             MINI404, Gantrybar. Rejected as already covered: Prusawire (All3DP 2025,
             kept as a bench candidate), core-R-Theta printer (Hackster), Chamber Master (3printr),
             OpenCAL (Hackaday).
+
+2027-01-01  Issue #1. Window: 2026-12-18 to 2027-01-01.
+            Picks: FreeTheBeam (deep cut); Blueprint for Klipper, Sandroid, Dust Control 3000,
+            G-code Pen Plotter (Smengerl), Snapphonic Studio (quick finds); Bed Tape Planner,
+            vaseweld, TrueToSize (tooling). All from GitHub search.
+            Coverage check: web search by name and by description, limited to the section 3
+            outlets. No hits, but the outlets themselves were blocked and couldn't be browsed.
+            Rejected or held:
+            - Used in an earlier unmerged Issue #1 draft (PRs 1-4), so not repeated: geoshell,
+              coreone-firmware, Open Deck, Impasto, LayerPeek and others.
+            - Gantrybar: already featured in #0. MK404: predecessor of #0's MINI404.
+            - stereo-ballistic-turret, rangebook-blipr: weapon-related. Never.
+            - klipper-3d-printer-firmware (Ancientsioutfit), prusa-slicer-2026 (Olivephijournal):
+              unofficial repackaging of well-known software. Don't link.
+            - print-and-pedal-garage: SEO listing, not a maker project.
+            - ORNLSlicer, OctoPrint-Obico, Monolith3D kits: lab, company or established projects.
+            - AI CAD tools, MCP servers, Bambu dashboards, filament managers: saturated or off-theme.
+            - DIY-Filament-Dryer-v2: only a README edit in window, and no license file.
+            - Shadowgrove: promising, but nobody has printed a whole lamp yet. Revisit.
+            - EddySeek: one commit in window. Revisit at its next release.
+            - Mault: organisation account, close to the star cap. Editor's call.
+            - Held for space: klipper-btt-tft-bridge, Color Split, U1 Nonstop, TribuutScan,
+              Unanchored, Non-Planar OrcaSlicer Plugin, Pocketry, Voxwerk, K2-OpenKlipper.
+            - To watch (0 stars, not reviewed): voron-tap-auto-z, vang, ghost-gantry.
